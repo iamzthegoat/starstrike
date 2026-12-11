@@ -53,7 +53,7 @@ kbd{display:inline-block;min-width:20px;padding:0 5px;border:1px solid #4a4d50;b
 #hm.k::before,#hm.k::after{background:linear-gradient(#ff3b52 35%,transparent 35% 65%,#ff3b52 65%)}
 #hm.on{animation:hm .28s ease-out}
 @keyframes hm{0%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:scale(.9)}}
-#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(150,0,20,.6));opacity:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(255,110,110,.38));opacity:0}
 #fxo{position:absolute;inset:0;opacity:0;transition:opacity .3s}
 #fxo.inf{opacity:1;background:radial-gradient(ellipse at center,transparent 55%,rgba(70,150,230,.4));box-shadow:inset 0 0 0 2px rgba(120,190,255,.5)}
 #fxo.kain{opacity:1;background:radial-gradient(ellipse at center,transparent 42%,rgba(120,0,16,.6))}
@@ -103,7 +103,7 @@ kbd{display:inline-block;min-width:20px;padding:0 5px;border:1px solid #4a4d50;b
 #call.on{animation:call 1.3s ease-out}
 @keyframes call{0%{opacity:0;transform:translateX(-50%) scale(1.5)}12%{opacity:1;transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
 #hint{position:absolute;left:50%;top:64%;transform:translateX(-50%);font:500 15px "Barlow Condensed",sans-serif;background:rgba(8,9,11,.84);border:1px solid var(--line);padding:6px 12px;text-align:center;width:max-content;max-width:90vw;text-shadow:none;transition:opacity .6s}
-#death{position:absolute;inset:0;display:grid;place-items:center;background:rgba(50,0,8,.4);text-align:center}
+#death{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,10,18,.5);text-align:center}
 #death b{display:block;font:700 clamp(28px,4.5vw,44px) "Cinzel",serif}
 #death p{margin:4px 0 0;font:600 17px "Barlow Condensed",sans-serif}
 @media(max-width:700px){.am,.hpn{font-size:28px}.spdbar{width:140px}.ai{width:48px;height:48px}.bl{min-width:0}}
@@ -516,7 +516,7 @@ const rayGeo=new THREE.BoxGeometry(1,1,1);rayGeo.translate(0,0,0.5);
 const flareTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(0.3,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
 const beamTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');for(let y=0;y<64;y++)for(let x=0;x<64;x++){const s=((x+y)%32)<13;g.fillStyle=s?'#ff2a2a':'#5a0010';g.fillRect(x,y,1,1);}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,12);return t;})();
 const coneGeo=new THREE.ConeGeometry(0.32,1.6,6);coneGeo.translate(0,0.8,0);
-const portalRing=new THREE.TorusGeometry(0.62,0.07,8,28),portalDisk=new THREE.CircleGeometry(0.58,28);
+const portalRing=new THREE.TorusGeometry(0.62,0.07,8,28);
 const cylZ=new THREE.CylinderGeometry(1,1,1,18,1,true);cylZ.rotateX(Math.PI/2);cylZ.translate(0,0,0.5);
 const SW={blade:new THREE.BoxGeometry(0.07,0.025,1.15),guard:new THREE.BoxGeometry(0.36,0.06,0.07),grip:new THREE.BoxGeometry(0.05,0.05,0.28),pom:new THREE.BoxGeometry(0.09,0.09,0.09)};
 SW.blade.translate(0,0,0.45);SW.guard.translate(0,0,-0.15);SW.grip.translate(0,0,-0.32);SW.pom.translate(0,0,-0.48);
@@ -588,8 +588,6 @@ function sfx(n,v){if(!AC||save.vol<=0)return;v=v==null?1:v;switch(n){
  case 'pad':tone(200,0.35,'sine',0.22,900);break;
  case 'slash':noise(0.14,0.25,3000,'bandpass',1.5);break;
  case 'stab':noise(0.2,0.3,1500,'bandpass',1);tone(120,0.12,'sine',0.2,50);break;
- case 'ability':tone(300,0.35,'sawtooth',0.09,1200);noise(0.3,0.12,2000,'bandpass');break;
- case 'ult':tone(80,0.9,'sawtooth',0.16,600);noise(0.8,0.22,800);break;
  case 'boom':noise(0.7,0.5,500);tone(60,0.6,'sine',0.35,30);break;
  case 'buy':[523,659,784,1046].forEach((f,i)=>tone(f,0.15,'triangle',0.12,0,i*0.07));break;
  case 'reload':tone(500,0.04,'square',0.05);tone(380,0.05,'square',0.05,0,0.25);break;
@@ -603,7 +601,6 @@ function sfx(n,v){if(!AC||save.vol<=0)return;v=v==null?1:v;switch(n){
  case 'mantle':noise(0.14,0.09,500,'lowpass',0.8,0);tone(160,0.06,'sine',0.06,0,0.05);break;
  case 'whir':noise(0.12,0.05,1900,'bandpass',1.8,0);break;
  case 'flick':tone(1500,0.03,'square',0.03);noise(0.25,0.08,2600,'bandpass',1.4,0.05);break;
- case 'spin':tone(1800,0.03,'square',0.03,0,0.28);for(let i=0;i<7;i++)noise(0.15,0.1,1500+i*260,'bandpass',1.6,0.5+i*0.21);tone(1400,0.03,'square',0.03,0,2.05);break;
  /* ---- ability sounds (synthesized, anime-style) ---- */
  case 'gilgameshE':verb(0.5,()=>{swell(0.5,0.18,4200);[1319,1568,1976,2637].forEach((f,i)=>vt(f,1.2,'triangle',0.05,0,0.35+i*0.06,5,f*0.01));tone(98,1.1,'sine',0.18,49,0.3);});break;
  case 'gilgameshQ':verb(0.6,()=>{growl(55,1.6,0.12,110);vt(220,1.8,'sawtooth',0.05,880,0.2,7,10);swell(1.4,0.22,2600,0.1);tone(40,1.6,'sine',0.3,25,1.4);noise(1.2,0.32,700,'lowpass',0.7,1.45);});break;
@@ -702,7 +699,7 @@ function makeTag(name){const c=document.createElement('canvas');c.width=256;c.he
 function drawTag(t,hp){const g=t.g;g.clearRect(0,0,256,64);g.font='600 30px "Barlow Condensed", sans-serif';g.textAlign='center';g.lineWidth=5;g.strokeStyle='rgba(0,0,0,.65)';g.strokeText(t.name,128,28);g.fillStyle='#ff6a6a';g.fillText(t.name,128,28);
   g.fillStyle='rgba(0,0,0,.55)';g.fillRect(48,38,160,14);const p=clamp(hp/100,0,1);g.fillStyle=p>0.5?'#5cff7a':p>0.25?'#ffd23f':'#ff4d4d';g.fillRect(50,40,156*p,10);t.tex.needsUpdate=true;}
 const SKIN=0xd08a52,SLEEVE=0x2f353e,CUFF=0x16171a;
-function classHex(){return parseInt(cls.color.slice(1),16);}
+
 function aimZ(o,x,y,z){const L=Math.hypot(x,y,z)||1;x/=L;y/=L;z/=L;o.rotation.order='YXZ';o.rotation.set(-Math.asin(y),Math.atan2(x,z),0);}
 /* blocky hands with fingers, modelled in Blender: palm, four two-joint fingers and a thumb, then cuff and sleeve.
    Hand space: palm faces -x, index side +y, knuckles toward -z, forearm along +z. The index proximal stays hooked
@@ -725,9 +722,9 @@ function makeHand(){const m=armMat()[0],h=new THREE.Group(),seg=[],th=[];h.add(n
   h.userData={seg,th};poseHand(h,1,1,1);return h;}
 /* arm = fist + cuff + sleeve; guns use it smaller so the fist matches their grips */
 function makeArm(sc){const m=armMat(),g=new THREE.Group(),h=makeHand();g.add(h);const cf=new THREE.Mesh(handGeo('Cuff'),m[1]);cf.position.z=0.075;const sl=new THREE.Mesh(handGeo('Sleeve'),m[2]);sl.position.z=0.4;g.add(cf,sl);g.userData.hand=h;g.scale.setScalar(sc||0.72);return g;}
-const RDIR=[0.35,-0.8,0.45],LDIR=[-0.35,-0.8,0.45];
+
 const HANDS={rifle:[[0.012,-0.12,0.08,0.3,-0.6,0.9],[-0.012,-0.08,-0.34,-0.5,-0.65,0.9]],shotgun:[[0.012,-0.12,0.1,0.3,-0.6,0.9],[-0.01,-0.1,-0.38,-0.5,-0.65,0.9]],dmr:[[0.012,-0.11,0.1,0.3,-0.6,0.9],[-0.012,-0.075,-0.36,-0.5,-0.65,0.9]]};
-function avgColor(cv){try{const c=document.createElement('canvas');c.width=c.height=1;const g=c.getContext('2d');g.drawImage(cv,0,0,1,1);const d=g.getImageData(0,0,1,1).data;return (d[0]<<16)|(d[1]<<8)|d[2];}catch(e){return 0xffffff;}}
+
 function makeGun(c){
   const g=c.gun,G=new THREE.Group(),m1=phong(g.c1,70),m2=phong(g.c2||0x333333,50),m3=phong(g.c3||0x1a1a1f,30),B=(w,h,d,m,x,y,z)=>bx(w,h,d,m,x,y,z,G);let mz=-0.8;
   if(g.kind==='rifle'){B(0.085,0.12,0.5,m1,0,0,-0.08);B(0.045,0.045,0.42,m2,0,0.02,-0.52);B(0.06,0.06,0.06,m1,0,0.02,-0.74);B(0.065,0.17,0.09,m2,0,-0.13,-0.14);B(0.055,0.13,0.08,m3,0,-0.11,0.08);B(0.07,0.11,0.22,m1,0,-0.02,0.27);B(0.03,0.05,0.14,m3,0,0.085,-0.04);B(0.095,0.025,0.34,m2,0,0.07,-0.16);B(0.03,0.03,0.03,basic(0xff2a3a),0.047,0.02,-0.22);B(0.03,0.03,0.03,basic(0xff2a3a),-0.047,0.02,-0.22);mz=-0.78;}
@@ -801,8 +798,7 @@ function makeKarambit(s){
 }
 function makeSword(){const g=new THREE.Group(),bl=[0xe9eef5,0xf2c544,0xd23c3c,0x7fd8ff][Math.floor(Math.random()*4)];
   g.add(new THREE.Mesh(SW.blade,lam(bl)),new THREE.Mesh(SW.guard,lam(0xf2c544)),new THREE.Mesh(SW.grip,lam(0x7a4b10)),new THREE.Mesh(SW.pom,lam(0xf2c544)));return g;}
-function makePortal(){const g=new THREE.Group();g.add(new THREE.Mesh(portalRing,tmpMat({color:0xffcf3a,transparent:true})));
-  const d=new THREE.Mesh(portalDisk,tmpMat({color:0xfff0a0,transparent:true,opacity:0.75,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));g.add(d);g.userData.disk=d;return g;}
+
 
 /* ---------- viewmodel ---------- */
 const VM={ac:null,aOut:new Array(22).fill(0),aFrom:new Array(22).fill(0),afT:0,kc:null,kOut:new Array(12).fill(0),kTmp:new Array(12).fill(0),kFrom:new Array(12).fill(0),kfT:0,kRev:0,tpK:0,root:new THREE.Group(),gunPivot:null,gun:null,flash:null,knifePivot:null,knifeModel:null,armL:null,kick:0,swing:0,heavy:false,dir:1,insp:0,inspMode:'show',swap:0,bob:0,sx:0,sy:0,punch:0.001,punchT:0.001,punchHold:0,flashT:0,adsK:0,orbs:null};
@@ -848,8 +844,7 @@ const KCLIP={
     and keeps spinning there until you attack or switch weapons. Extra channels: att (1 = on the thumb), tup (thumb up). */
  twirl:{len:2.65,loop:2.15,omega:-10,keys:[[0,...R0,0,0],[0.22,-0.02,0.03,0,0.05,0.05,0.25,0,0,0,0,0,0.6],[0.42,-0.03,0.05,0,0.1,0.1,0.55,-0.6,0,0,0,1,1],[0.6,-0.03,0.05,0,0.1,0.1,0.55,-2,0,0,0,1,1],
    [1.35,-0.03,0.05,0,0.1,0.1,0.55,-2*TAU-2,0,0,0,1,1],[1.75,-0.04,0.05,0,...SPW,-3*TAU-1,0,0,0,0,1],[1.95,-0.05,0.06,0,...SPW,-3*TAU-3,0,0,0,0,1],[2.15,-0.05,0.06,0,...SPW,-3*TAU-5,0,0,0,0,1],[2.65,-0.05,0.06,0,...SPW,-3*TAU-10,0,0,0,0,1]]},
- spin:{len:2.9,keys:[[0,...R0],[0.28,-0.04,0.05,0,...SPW,0,0,0,0],[0.5,-0.05,0.06,0,...SPW,-1.2,0,0,0],[1.85,-0.05,0.06,0,...SPW,-3*TAU+1,0,0,0],[2.2,-0.04,0.05,0,...SPW,-3*TAU,0,0,0],
-   [2.42,-0.01,0.015,0,SPW[0]*0.3,SPW[1]*0.3,SPW[2]*0.3,-3*TAU,0.5,0.5,0.5],[2.6,0,0,0,0,0,0,-3*TAU,1,1,1],[2.9,0,0,0,0,0,0,-3*TAU,1,1,1]]}
+
 };
 /* monotone Hermite: smooth through keys but never overshoots one, so fingers never close on a knife that is still turning */
 function sampleClip(c,t,out){const K=c.keys,n=K.length;
@@ -983,7 +978,7 @@ function damageBot(b,dmg,src,weapon,head){
 }
 function killBot(b,src,weapon,head){
   b.alive=false;b.respawnT=3.5;b.fig.g.visible=false;b.frozen=0;b.target=null;
-  burst(b.x,b.y+0.8,b.z,[SHIRTS[bots.indexOf(b)%8],0x2b2d42,0xf1c27d],16,6,0.2,1.8,b.y);
+  burst(b.x,b.y+0.9,b.z,[0xffffff,0xfff1a8,0x9fe6ff],22,5,0.07,0.9,b.y);
   if(src==='player'){
     stats.kills++;stats.streak++;stats.best=Math.max(stats.best,stats.streak);if(head)stats.heads++;
     let kr=25,lab='';if(head){kr+=10;lab='headshot';}
@@ -1043,7 +1038,7 @@ function knifeAttack(heavy){
   if(P.fireCd>0)return false;P.fireCd=heavy?0.9:0.38;VM.dir=-VM.dir;playKnife(heavy?'heavy':VM.dir>0?'slash':'slash2');
   const o=camPos(),d=aimDir(),range=heavy?2.5:2.9;let best=null,bd=1e9;
   for(const b of bots){if(!b.alive)continue;const tx=b.x-o.x,ty=b.y+1.1-o.y,tz=b.z-o.z,dist=Math.hypot(tx,ty,tz);if(dist>range+0.4)continue;if((tx*d.x+ty*d.y+tz*d.z)/(dist||1)<0.72)continue;if(dist<bd){bd=dist;best=b;}}
-  if(best){damageBot(best,(heavy?100:50)*dmgMult(),'player','Karambit | '+curSkin().name,false);burst(best.x,best.y+1.1,best.z,[0xff3b5c,0xb3122e],5,3,0.07,0.4);sfx('stab');}else sfx('slash');
+  if(best){damageBot(best,(heavy?100:50)*dmgMult(),'player','Karambit | '+curSkin().name,false);burst(best.x,best.y+1.1,best.z,[0xffffff,0xffe08a],5,3,0.07,0.4);sfx('stab');}else sfx('slash');
   return true;
 }
 function reload(){const g=cls.gun;if(!g.mag||P.reloadT>0||P.ammo>=g.mag||P.slot!=='gun'||!P.alive)return;playArm(g.kind+':reload',1/g.reload);P.reloadT=g.reload;sfx('reload');}
