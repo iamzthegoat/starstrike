@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Starrstrike — browser arena FPS</title>
-<meta name="description" content="Starrstrike: a fast browser arena shooter with bhopping, wallruns, anime-inspired classes and karambit skins. Free to play, no download.">
+<title>Starrstrike — browser arena game</title>
+<meta name="description" content="Starrstrike: a fast browser arena game with bhopping, wallruns, anime-inspired classes and crescent skins. Free to play, no download.">
 <meta property="og:title" content="Starrstrike">
-<meta property="og:description" content="Bhop, wallrun and fight as five anime-inspired classes. Free, in your browser.">
+<meta property="og:description" content="Bhop, wallrun and play as five anime-inspired classes. Free, in your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Cinzel:wght@600;700&family=Jacquard+24&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0c0e;--panel:#121317;--line:#26282e;--ink:#e6dfcc;--dim:#9a9484;--blood:#8e1726;--gold:#c9a54a}
+:root{--bg:#0b0c0e;--panel:#121317;--line:#26282e;--ink:#e6dfcc;--dim:#9a9484;--crimson:#8e1726;--gold:#c9a54a}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:500 18px/1.5 "Barlow Condensed",system-ui,sans-serif}
@@ -21,7 +21,7 @@ a{color:inherit}
 .logo{font:400 clamp(64px,13vw,170px)/.9 "Jacquard 24",serif;letter-spacing:.02em;text-shadow:0 0 30px rgba(142,23,38,.55),0 4px 0 #000}
 .tag{font:700 clamp(15px,2vw,20px) "Cinzel",serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:14px 0 34px}
 .btn{display:inline-block;text-decoration:none;font:700 22px "Cinzel",serif;letter-spacing:.2em;text-transform:uppercase;padding:16px 46px;border:1px solid var(--gold);background:linear-gradient(#1a0f10,#0d0b0b);color:var(--ink);transition:background .2s,box-shadow .2s}
-.btn:hover,.btn:focus-visible{background:var(--blood);box-shadow:0 0 28px rgba(142,23,38,.6);outline:none}
+.btn:hover,.btn:focus-visible{background:var(--crimson);box-shadow:0 0 28px rgba(142,23,38,.6);outline:none}
 .sub{margin-top:16px;color:var(--dim);font-size:15px;letter-spacing:.08em}
 .scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--dim);font-size:13px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none}
 section{max-width:1080px;margin:0 auto;padding:90px 24px 20px}
@@ -64,17 +64,17 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-ali
     <div class="card"><h3>Endless bhops</h3><p>Every uninterrupted hop adds speed with no cap. Keep the chain alive and nothing can catch you.</p></div>
     <div class="card"><h3>Parkour</h3><p>Run along walls, kick off them to keep your chain going, and vault onto any ledge you can reach.</p></div>
     <div class="card"><h3>Ruinfield</h3><p>A wide, open arena: central plaza, wallrun gates, climbing towers and launch pads.</p></div>
-    <div class="card"><h3>Karambits</h3><p>Buy and equip twelve skins. Inspect to show it off, and if you're lucky you'll get the endless twirl on your index finger.</p></div>
+    <div class="card"><h3>Crescents</h3><p>Buy and equip twelve skins. Inspect to show it off, and if you're lucky you'll get the endless twirl on your index finger.</p></div>
   </div>
 </section>
 
 <div class="ruins"><section>
   <h2>Choose your <span>class</span></h2>
   <div class="grid">
-    <div class="card cls" style="--c:#e8c25a"><h3>Gilgamesh</h3><p>Golden rifle.</p><p class="ab"><b>E</b> Gate of Babylon — homing swords<br><b>Q</b> Enuma Elish — aimed annihilation</p></div>
+    <div class="card cls" style="--c:#e8c25a"><h3>Gilgamesh</h3><p>Golden lancer.</p><p class="ab"><b>E</b> Gate of Babylon — homing swords<br><b>Q</b> Enuma Elish — aimed annihilation</p></div>
     <div class="card cls" style="--c:#5fc6ff"><h3>Gojo</h3><p>Cursed-energy bolts.</p><p class="ab"><b>E</b> Infinity — untouchable<br><b>Q</b> Hollow Purple</p></div>
-    <div class="card cls" style="--c:#c22b3c"><h3>Ragna</h3><p>Shotgun.</p><p class="ab"><b>E</b> Dead Spike<br><b>Q</b> Blood Kain — lifesteal frenzy</p></div>
-    <div class="card cls" style="--c:#f2f0f5"><h3>Aizen</h3><p>Scoped marksman rifle.</p><p class="ab"><b>E</b> Kyōka Suigetsu — decoy<br><b>Q</b> Kurohitsugi</p></div>
+    <div class="card cls" style="--c:#c22b3c"><h3>Ragna</h3><p>Spreader.</p><p class="ab"><b>E</b> Black Spike<br><b>Q</b> Crimson Kain — lifesteal frenzy</p></div>
+    <div class="card cls" style="--c:#f2f0f5"><h3>Aizen</h3><p>Zoomed long-range lancer.</p><p class="ab"><b>E</b> Kyōka Suigetsu — decoy<br><b>Q</b> Kurohitsugi</p></div>
     <div class="card cls" style="--c:#f3b45a"><h3>Luffy</h3><p>Gum-Gum stretch punches.</p><p class="ab"><b>E</b> Gum-Gum Rocket<br><b>Q</b> Gear Fifth</p></div>
   </div>
 </section></div>
@@ -85,17 +85,17 @@ footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-ali
     <div><span>Move</span><kbd>W A S D</kbd></div>
     <div><span>Jump / bhop / wall-jump</span><kbd>Space</kbd></div>
     <div><span>Slide</span><kbd>Shift</kbd></div>
-    <div><span>Shoot · knife slash</span><kbd>Mouse 1</kbd></div>
-    <div><span>Aim · heavy stab</span><kbd>Mouse 2</kbd></div>
+    <div><span>Zap · charm swipe</span><kbd>Mouse 1</kbd></div>
+    <div><span>Aim · heavy swipe</span><kbd>Mouse 2</kbd></div>
     <div><span>Ability · ultimate</span><span><kbd>E</kbd> <kbd>Q</kbd></span></div>
-    <div><span>Weapon · knife</span><span><kbd>1</kbd> <kbd>2</kbd></span></div>
-    <div><span>Reload · inspect</span><span><kbd>R</kbd> <kbd>F</kbd></span></div>
+    <div><span>Tagger · charm</span><span><kbd>1</kbd> <kbd>2</kbd></span></div>
+    <div><span>Recharge · inspect</span><span><kbd>R</kbd> <kbd>F</kbd></span></div>
     <div><span>Pause · mute</span><span><kbd>Esc</kbd> <kbd>M</kbd></span></div>
   </div>
 </section>
 
 <section>
-  <h2>Karambit <span>skins</span></h2>
+  <h2>Crescent <span>skins</span></h2>
   <div class="skins"><span>Vanilla</span><span>Ruby</span><span>Sapphire</span><span>Emerald</span><span>Sunset</span><span>Molten</span><span>Frostbite</span><span>Gilded</span><span>Aurora</span><span>Galaxy</span><span>Marble Fade</span><span>Void Prism</span></div>
 </section>
 
